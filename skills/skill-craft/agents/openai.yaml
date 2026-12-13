@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Craft"
+  short_description: "Create, revise, or prune agent skills and instruction files"
+policy:
+  allow_implicit_invocation: false
