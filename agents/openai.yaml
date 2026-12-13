@@ -1,0 +1,5 @@
+interface:
+  display_name: "Agent Operating System"
+  short_description: "Route agent work across available skills and verify results"
+policy:
+  allow_implicit_invocation: false
