@@ -1,0 +1,69 @@
+source: peteto-pstack
+install: /setup-pstack
+categories:
+  entry:
+    - poteto-help
+    - poteto-mode
+    - setup-pstack
+  communication:
+    - in-your-own-words
+    - interrogate
+    - poteto-teach
+  execution:
+    - architect
+    - arena
+    - blast-radius
+    - code-review
+    - figure-it-out
+    - how
+    - prototype
+    - research
+    - swarm
+    - why
+  verification:
+    - benchmark-checklist
+    - create-formal-verification-skill
+    - create-verification-skill
+    - maintain-formal-verification-skill
+    - maintain-verification-skill
+    - poteto-tdd
+    - show-me-your-work
+    - statechart
+  quality:
+    - correct
+    - deslop
+    - no-prose
+    - technical-writing
+    - unslop
+  support:
+    - automate-me
+    - ketchup
+    - ketchup-video
+    - recall
+    - reflect
+    - reframe
+    - setup-pre-commit
+    - sharpen
+    - teach
+    - vibe-coding
+  principles:
+    - principle-attack-the-premise
+    - principle-boundary-discipline
+    - principle-build-the-lever
+    - principle-encode-lessons-in-structure
+    - principle-exhaust-the-design-space
+    - principle-experience-first
+    - principle-explain-the-number
+    - principle-fix-root-causes
+    - principle-foundational-thinking
+    - principle-guard-the-context-window
+    - principle-laziness-protocol
+    - principle-make-operations-idempotent
+    - principle-minimize-reader-load
+    - principle-model-the-domain
+    - principle-outcome-oriented-execution
+    - principle-prove-it-works
+    - principle-sequence-verifiable-units
+    - principle-subtract-before-you-add
+    - principle-test-behavior-not-implementation
+    - principle-type-system-discipline

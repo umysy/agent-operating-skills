@@ -1,0 +1,46 @@
+source: matt-pocock-skills
+install: /setup-matt-pocock-skills
+categories:
+  engineering:
+    - ask-matt
+    - code-review
+    - codebase-design
+    - diagnosing-bugs
+    - domain-modeling
+    - grill-with-docs
+    - implement
+    - implement-spec
+    - improve-codebase-architecture
+    - pr
+    - prototype
+    - research
+    - retro
+    - setup-matt-pocock-skills
+    - tdd
+    - to-spec
+    - to-tickets
+    - triage
+    - wayfinder
+    - wizard
+  productivity:
+    - grill-me
+    - grilling
+    - handoff
+    - teach
+    - to-questionnaire
+    - wait-what
+    - writing-for-agents
+  misc:
+    - git-guardrails-claude-code
+    - migrate-to-shoehorn
+    - scaffold-exercises
+    - setup-pre-commit
+  in-progress:
+    - chief-of-staff
+    - claude-handoff
+    - loop-me
+    - setup-ts-deep-modules
+    - software-factory
+    - writing-beats
+    - writing-fragments
+    - writing-shape
