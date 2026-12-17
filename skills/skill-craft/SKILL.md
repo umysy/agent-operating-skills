@@ -1,7 +1,6 @@
 ---
 name: skill-craft
 description: Create, revise, or prune a skill, AGENTS.md/CLAUDE.md, or agent workflow.
-disable-model-invocation: true
 ---
 
 ## 1. Align

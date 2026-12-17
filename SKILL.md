@@ -1,7 +1,6 @@
 ---
 name: agent-operating-system
 description: Discover and route a user request across installed agent skills and optional Matt or Peteto libraries.
-disable-model-invocation: true
 ---
 
 ## Route a request
