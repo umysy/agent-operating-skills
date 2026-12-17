@@ -1,7 +1,6 @@
 ---
 name: principle-agent-operating-loop
 description: Apply a goal-aligned, evidence-led operating loop when directing an agent through ambiguous or consequential work.
-disable-model-invocation: true
 ---
 
 # Agent operating loop
@@ -51,3 +50,4 @@ Done when recurring failures are addressed at the highest applicable layer and r
 - Put task procedures in user-invoked skills, subsystem rules in scoped instruction files, and branch-specific detail behind on-demand references.
 - Keep one source of truth. Remove stale, duplicate, derivable, code-enforceable, and no-op instructions.
 - Done when each retained instruction has a unique decision, a narrow scope, and a checkable reason to exist.
+
