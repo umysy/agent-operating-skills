@@ -12,8 +12,15 @@ ROUTES = ROOT / "routes.json"
 def catalog_names(path: Path) -> set[str]:
     if not path.exists():
         return set()
-    return {line.strip()[2:] for line in path.read_text(encoding="utf-8").splitlines()
-            if line.strip().startswith("- ")}
+    names: set[str] = set()
+    category = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        category_match = re.match(r"^  ([^:]+):$", line)
+        if category_match:
+            category = category_match.group(1)
+        elif line.strip().startswith("- ") and category != "in-progress":
+            names.add(line.strip()[2:])
+    return names
 
 
 def skill_roots() -> list[Path]:
@@ -47,10 +54,14 @@ def explicit_skill(task: str, known: set[str]) -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("task", nargs="+", help="user request")
+    parser.add_argument("task", nargs="*", help="user request")
+    parser.add_argument("--task-file", type=Path, help="UTF-8 file containing the user request")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    task = " ".join(args.task)
+    if args.task_file:
+        task = args.task_file.read_text(encoding="utf-8")
+    else:
+        task = " ".join(args.task)
     found = installed()
     matt = catalog_names(CATALOGS[0])
     peteto = catalog_names(CATALOGS[1])
@@ -68,9 +79,12 @@ def main() -> int:
     else:
         selected, fallback, route_id = [], [], "unclassified"
     status = lambda names: "complete" if names and names <= found else ("partial" if names & found else "missing")
+    matt_selected = [n for n in selected if n in matt]
+    peteto_selected = [n for n in selected if n in peteto]
     result = {
         "task": task, "route": route_id, "explicit_skill": explicit,
         "selected": selected, "fallback": fallback,
+        "selected_sources": {"matt": matt_selected, "peteto": peteto_selected, "local": [n for n in selected if n not in matt and n not in peteto]},
         "libraries": {"matt": {"status": status(matt), "installed": sorted(matt & found), "missing": sorted(matt - found)},
                       "peteto": {"status": status(peteto), "installed": sorted(peteto & found), "missing": sorted(peteto - found)}},
         "next": [f"/{n}" for n in (selected or fallback)]

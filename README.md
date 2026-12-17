@@ -48,4 +48,10 @@ The router uses [`routes.json`](routes.json) and [`scripts/route.py`](scripts/ro
 python scripts/route.py "investigate this bug and add a regression test" --json
 ```
 
+For non-ASCII requests on Windows, write UTF-8 text to a file and use `--task-file`:
+
+```text
+python scripts/route.py --task-file request.txt --json
+```
+
 The script does not claim to execute a skill. The entry Skill hands the plan to the harness's native skill mechanism, or gives the user the exact next command when native handoff is unavailable. Missing external libraries are reported before fallback use.

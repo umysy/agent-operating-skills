@@ -4,7 +4,7 @@
     {"id":"requirements","patterns":["clarify requirement","unclear requirement","understand my goal","restate","需求","目标不清"],"preferred":["in-your-own-words","grilling","interrogate","poteto-teach"],"fallback":["grilling"]},
     {"id":"bug-fix","patterns":["bug","bugfix","broken","regression","error","crash","修复","报错"],"preferred":["diagnosing-bugs","correct","poteto-tdd","principle-fix-root-causes"],"fallback":["diagnosing-bugs"]},
     {"id":"design-exploration","patterns":["prototype","design options","multiple approaches","compare designs","原型","方案"],"preferred":["prototype","arena","interrogate"],"fallback":["prototype"]},
-    {"id":"rule-pruning","patterns":["prune rules","remove prose","bloated instructions","clean up rules","规则清理","冗长规则"],"preferred":["no-prose","writing-for-agents","correct"],"fallback":["skill-craft"]},
+    {"id":"rule-pruning","patterns":["prune rules","prune","remove prose","bloated instructions","bloated instruction rules","clean up rules","规则清理","冗长规则"],"preferred":["no-prose","writing-for-agents","correct"],"fallback":["skill-craft"]},
     {"id":"performance","patterns":["benchmark","performance","latency","slow","speed","性能","基准"],"preferred":["benchmark-checklist","principle-explain-the-number"],"fallback":["benchmark-checklist"]},
     {"id":"verification","patterns":["verify","prove it works","evidence","acceptance","验收","证据"],"preferred":["create-verification-skill","principle-prove-it-works","show-me-your-work"],"fallback":["principle-prove-it-works"]},
     {"id":"general-engineering","patterns":["implement","build","refactor","feature","开发","实现","重构"],"preferred":["poteto-mode","figure-it-out","implement","how"],"fallback":["figure-it-out"]}
