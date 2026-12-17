@@ -1,0 +1,5 @@
+interface:
+  display_name: "Agent Operating Loop"
+  short_description: "Align goals, delegate execution, and verify agent work"
+policy:
+  allow_implicit_invocation: false
