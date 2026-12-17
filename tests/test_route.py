@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,9 +10,11 @@ SCRIPT = ROOT / "scripts" / "route.py"
 
 
 def route(task: str) -> dict:
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt") as task_file:
+    task_file = tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False)
+    try:
         task_file.write(task)
         task_file.flush()
+        task_file.close()
         result = subprocess.run(
             [sys.executable, str(SCRIPT), "--task-file", task_file.name, "--json"],
             text=True,
@@ -19,6 +22,11 @@ def route(task: str) -> dict:
             capture_output=True,
             check=True,
         )
+    finally:
+        try:
+            os.unlink(task_file.name)
+        except FileNotFoundError:
+            pass
     return json.loads(result.stdout)
 
 
