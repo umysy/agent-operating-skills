@@ -1,33 +1,29 @@
 ---
 name: agent-operating-system
-description: Route a user request to the best available agent skill and verify the result.
+description: Discover and route a user request across installed agent skills and optional Matt or Peteto libraries.
 disable-model-invocation: true
 ---
 
-## 1. Classify the request
-- Respect an explicitly named skill and route to it directly.
-- Route skill creation, revision, or auditing to `skill-craft`.
-- Route ordinary engineering work to the best available specialist skill.
-- Route questions about skills to help only. Do not start the task.
-- Done when the request type, requested skill, and acceptance evidence are explicit.
+## Route a request
 
-## 2. Discover capabilities
-- Inspect the available skills and classify Matt, Peteto, project-local, and local fallback capabilities.
-- If the Matt or Peteto library is missing or partial, report that before work and show its complete installation route.
-- Ask whether to install it or continue with the local fallback. Do not silently substitute a fallback.
-- Prefer an installed specialist over a duplicate local implementation.
-- Done when the selected route and every missing dependency are visible to the user.
+- Respect an explicitly named skill. Do not add unrelated workflow steps.
+- Classify the request as skill help, skill authoring, or ordinary work.
+- Inspect the current skill inventory and match the request to the narrowest installed specialist.
+- Use `skill-craft` only for creating, revising, auditing, or pruning a skill or agent instruction file.
+- Prefer project-local skills, then installed Matt or Peteto skills, then a local fallback only when the user accepts it.
+- Done when the route, selected skill, and acceptance evidence are clear.
 
-## 3. Align and execute
-- Restate the goal in plain language. When a vague goal has useful domain terms, teach the terms and rewrite the requirement after the user chooses.
-- Give the agent the outcome, constraints, and evidence required. Leave implementation details open unless sequence matters.
-- Use the platform's native skill invocation mechanism when available. Otherwise provide the exact next skill command instead of claiming automatic delegation.
-- Do not load skill-authoring guidance for a task that only uses an existing skill.
-- Done when the selected skill completes the requested work without unrelated workflow steps.
+## Check optional libraries
 
-## 4. Verify and correct
-- Run the real artifact or workflow and match evidence to the claim.
-- Prefer architecture, types/linters/tests, and executable checks before adding prose rules.
-- For design choices, compare practical alternatives. For disputed prose, use fixed-context comparison when available.
-- Report what was verified, what remains uncertain, and which fallback or external skill was used.
-- Done when the acceptance evidence passes and unresolved gaps are explicit.
+- Detect Matt and Peteto by their catalog entry points and representative files, then report each as complete, partial, or missing.
+- If either library is partial or missing and would materially improve the task, tell the user what is absent and show the complete installation command or adapter instructions before proceeding.
+- Ask whether to install the library or continue with the local fallback. Never silently claim that an external skill is available.
+- Do not copy external skill bodies into this repository. Catalogs describe capabilities and installation only.
+- Done when the user can see every missing dependency and has chosen installation or fallback.
+
+## Handoff and verify
+
+- Use the platform's native skill invocation mechanism when it supports delegation. Otherwise provide the exact next skill command and state that the user must invoke it.
+- Preserve the selected skill's own workflow and acceptance criteria. This entry point coordinates rather than reimplements them.
+- After a routed workflow, report the selected skills, fallback decisions, evidence collected, and unresolved gaps.
+- Done when the routed skill has returned its result and the handoff report distinguishes verified facts from unverified claims.
