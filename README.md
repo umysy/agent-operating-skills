@@ -55,3 +55,13 @@ python scripts/route.py --task-file request.txt --json
 ```
 
 The script does not claim to execute a skill. The entry Skill hands the plan to the harness's native skill mechanism, or gives the user the exact next command when native handoff is unavailable. Missing external libraries are reported before fallback use.
+
+## Handoff
+
+The router can emit a concrete handoff with the selected Skill files and their order:
+
+```text
+python scripts/route.py --handoff --task-file request.txt
+```
+
+For Chinese or other non-ASCII requests on Windows, pipe UTF-8 bytes or use `--task-file`. The router decodes both as UTF-8 and avoids the PowerShell code-page path.
