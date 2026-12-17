@@ -39,3 +39,13 @@ Use `/skill-craft` directly for creating, revising, auditing, or pruning a skill
 - [`SKILL.md`](SKILL.md) is the user-invoked router.
 - [`skills/skill-craft`](skills/skill-craft) is an independently usable local specialist.
 - [`integrations/matt/catalog.yaml`](integrations/matt/catalog.yaml) and [`integrations/peteto/catalog.yaml`](integrations/peteto/catalog.yaml) describe optional libraries.
+
+## Automatic routing
+
+The router uses [`routes.json`](routes.json) and [`scripts/route.py`](scripts/route.py). The script scans project-local and global skill directories, detects explicit skill names, matches task patterns, reports Matt and Peteto completeness, and emits the next skill commands.
+
+```text
+python scripts/route.py "investigate this bug and add a regression test" --json
+```
+
+The script does not claim to execute a skill. The entry Skill hands the plan to the harness's native skill mechanism, or gives the user the exact next command when native handoff is unavailable. Missing external libraries are reported before fallback use.

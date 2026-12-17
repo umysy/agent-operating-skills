@@ -3,7 +3,7 @@ name: agent-operating-system
 description: Discover and route a user request across installed agent skills and optional Matt or Peteto libraries.
 ---
 
-## Route a request
+## Route a request\n\nRun `python scripts/route.py "<user request>" --json` to produce the route plan before handing off. Treat the JSON as a plan, not proof that a skill was executed.
 
 - Respect an explicitly named skill. Do not add unrelated workflow steps.
 - Classify the request as skill help, skill authoring, or ordinary work.
@@ -22,7 +22,8 @@ description: Discover and route a user request across installed agent skills and
 
 ## Handoff and verify
 
-- Use the platform's native skill invocation mechanism when it supports delegation. Otherwise provide the exact next skill command and state that the user must invoke it.
+- Read `selected`, `fallback`, and library status from the route plan. Use the platform's native skill invocation mechanism for each selected skill in order. If a selected skill is missing, show its install command and stop for user choice. Only use `fallback` after explicit user approval.
 - Preserve the selected skill's own workflow and acceptance criteria. This entry point coordinates rather than reimplements them.
 - After a routed workflow, report the selected skills, fallback decisions, evidence collected, and unresolved gaps.
 - Done when the routed skill has returned its result and the handoff report distinguishes verified facts from unverified claims.
+
